@@ -1,0 +1,331 @@
+
+:root{
+    --bg:#e7e7e7;
+    --fg:#000;
+    --muted:#9aa0a6;
+    --accent:#f2471e;
+    --side:28px;
+    --topbar-h:56px;
+  }
+
+  html{scroll-behavior:smooth;}
+  html,body{height:100%; margin:0; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif;}
+  body{border:1px solid var(--fg); box-sizing:border-box;}
+
+  /* ===== snap-контейнер по экранам ===== */
+  .snapper{
+    height:100vh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    border-top:none;
+    /* скрываем полосу прокрутки */
+    scrollbar-width:none;             /* Firefox */
+  }
+  .snapper::-webkit-scrollbar{display:none;} /* WebKit */
+  .panel{
+    height:100vh;
+    scroll-snap-align:start;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+/* ===== ТОПБАР (только на 1-м экране) ===== */
+.topbar{
+  height:var(--topbar-h);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--side);
+  font-weight:600; font-size:15px;
+  background:var(--bg);
+  /* border-bottom убран */
+}
+  .nav{display:flex; gap:24px;}
+  .nav a, .tg{
+    position:relative; text-decoration:none; color:var(--fg); transition:color .25s ease;
+  }
+  .nav a::after, .tg::after{
+    content:""; position:absolute; left:0; bottom:-3px; height:1px; width:100%;
+    background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  .nav a:hover, .tg:hover{color:var(--accent);}
+  .nav a:hover::after, .tg:hover::after{transform:scaleX(1);}
+  .loc{white-space:nowrap;}
+
+  /* ===== экран 1: hero ===== */
+  .hero-wrap{
+    flex:1;
+    display:grid;
+    grid-template-rows: 1fr auto; /* центр + нижние 3 колонки */
+    padding:0 var(--side) 24px;   /* маленький отступ снизу добавлен */
+  }
+  .hero{
+    display:flex; align-items:center; justify-content:center; gap:28px; text-align:center;
+    padding:0 5vw;     /* маленькие адаптивные отступы по краям */
+    box-sizing:border-box; max-width:100%; overflow:hidden;
+  }
+  .hero .letter{font-size:clamp(110px,14vw,180px); font-weight:400; line-height:.85;}
+  .hero img{width:150px; height:150px; object-fit:cover; filter:grayscale(100%);}
+  .hero .surname{font-size:clamp(100px,13vw,165px); font-weight:400; line-height:.85;}
+
+  .bottom{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    font-size:14px; line-height:1.2; margin:0; padding:0 var(--side) 0 0; /* лёгкий ритм */
+  }
+  .bottom > div{display:flex; flex-direction:column; gap:2px;}
+
+  /* ===== экран 2: полноэкранная картинка ===== */
+  .image-panel img{width:100%; height:100%; object-fit:cover; display:block;}
+
+/* ===== экран 3: "Обо мне" ===== */
+.about{
+  display:grid;
+  grid-template-columns: minmax(0,1fr) minmax(420px, 36%);
+  column-gap:48px;
+  height:100%;
+  box-sizing:border-box;
+  position:relative;
+  padding:24px var(--side) 20px; /* маленький отступ сверху */
+  align-items:end;               /* правая колонка снизу */
+}
+
+/* прижимаем левую колонку вверх */
+.about > div:first-child{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between; /* растягиваем: текст сверху, факты снизу */
+  height:100%;
+  padding-bottom:28px;           /* отступ снизу */
+  box-sizing:border-box;
+}
+
+/* хлебная крошка */
+.crumb{
+  position:absolute; top:18px; right:var(--side);
+  color:#a5abb2; font-size:14px; letter-spacing:.02em;
+}
+
+/* основной текст */
+.about h1{
+  margin-top:0;
+  margin-bottom:0;               /* убрали промежуток, потому что теперь flex сам разделяет */
+  font-size:clamp(22px,2.6vw,38px);
+  font-weight:400;
+  line-height:1.3;
+  max-width:880px;
+  text-align:left;
+}
+
+/* таблица фактов теперь по низу */
+.facts{
+  max-width:560px;
+  border-top:1px solid rgba(0,0,0,.25);
+  margin-top:0;
+  margin-bottom:0;
+}
+
+/* содержимое фактов */
+.fact{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  border-bottom:1px solid rgba(0,0,0,.12);
+  padding:8px 0;
+  font-size:14px;
+}
+.fact dt{color:#8b8f94;}
+.fact dd{margin:0;}
+
+/* правый серый текст */
+.about .text{
+  color:#6a6f74;
+  font-size:14px;
+  line-height:1.45;
+  max-width:560px;
+  justify-self:end;
+  align-self:end;
+  margin-bottom:16px;
+  text-align:left;
+}
+
+/* === Секция портфолио === */
+.portfolio{
+  background:#000;
+  color:#fff;
+  padding:24px var(--side) 28px;
+  gap:16px;
+  overflow:hidden; /* убираем возможную полосу */
+  position:relative;
+}
+.crumb--light{
+  position:absolute; top:10px; right:var(--side);
+  color:#8c8f93; font-size:14px; letter-spacing:.02em;
+}
+
+/* Горизонтальная лента */
+/* Лента — выравниваем карточки по верхнему краю,
+   чтобы разная высота выглядела аккуратно */
+.rail{
+  display:flex; gap:28px;
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  padding:18px 0 6px;
+  cursor:grab;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  align-items:flex-start;          /* <-- ключевое */
+}
+.rail.dragging{
+  scroll-snap-type:none;
+  cursor:grabbing;
+}
+
+/* Карточка: фиксируем ширину, а высота теперь будет разной */
+.card{
+  flex:0 0 min(520px, 75vw);
+  scroll-snap-align:start;
+}
+
+/* Превью: высота авто по картинке (никакого cover) */
+.thumb{
+  position:relative;
+  width:100%;
+  height:auto;                    /* <-- важное */
+  background:#111;
+  overflow:visible;               /* хинт перекрывает изображение */
+}
+.thumb img{
+  display:block;
+  width:100%;
+  height:auto;                    /* <-- важное: сохраняем пропорции */
+}
+
+/* Круг-подсказка остаётся поверх и растягивается по контейнеру */
+/* кружок-подсказка теперь не фиксирован в центре */
+.pull-hint{
+  position:absolute;
+  top:0; left:0;
+  width:140px; height:140px;
+  border-radius:50%;
+  background:#f2471e;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s ease;
+  transform:translate(-50%,-50%);
+  z-index:5;
+}
+.pull-hint span{
+  font-size:12px;
+  text-align:center;
+  line-height:1.2;
+  padding:0 8px;
+}
+
+
+/* Заголовок и подпись без изменений */
+.title{margin:12px 0 2px; font-weight:600; font-size:20px; line-height:1.2;}
+.title a{color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; transition:color .2s, text-decoration-color .2s;}
+.title a:hover{color:#f2471e; text-decoration:none;}
+.meta{color:#9aa0a6; font-size:14px;}
+
+/* Мобилка: ширина больше экрана, высота — от картинки */
+@media (max-width:900px){
+  .card{flex-basis:85vw;}
+}
+
+/* ===== Общая секция ===== */
+
+.footer-cta{
+  background:#000; color:#fff;
+  /* больше нижний внутренний отступ, чтобы строка не подрезалась */
+  padding:24px var(--side) 28px;
+  display:flex; flex-direction:column;
+  min-height:100vh;           /* экран по высоте */
+  box-sizing:border-box;
+}
+
+/* центрируем CTA по вертикали, а низ прибиваем к краю секции */
+.cta{ margin: auto 0; }
+
+/* верхние колонки */
+.foot-top{
+  display:grid;
+  grid-template-columns: 1fr repeat(3, minmax(160px, 260px));
+  gap:36px;
+  align-items:start;
+}
+.brand-nohover{
+  font-weight:700; color:#fff; text-decoration:none; /* без эффектов */
+}
+
+/* Колонки ссылок */
+/* ссылки: подчёркивание только под текстом */
+.foot-col{display:flex; flex-direction:column; gap:10px; align-items:flex-start;}
+.u-link{
+  position:relative;
+  color:#fff; text-decoration:none;
+  transition:color .22s ease;
+  display:inline-block;          /* <-- только ширина текста */
+  align-self:flex-start;         /* <-- не растягивать */
+}
+.u-link::after{
+  content:"";
+  position:absolute; left:0; bottom:-2px;
+  height:1px; width:100%;        /* = ширина текста */
+  background:#f2471e;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+.u-link:hover{color:#f2471e;}
+.u-link:hover::after{transform:scaleX(1);}
+
+/* CTA по центру: по умолчанию подчёркнута, при hover — без подчёркивания и #f2471e */
+.cta{
+  margin: auto 0;                /* <-- центр по высоте */
+  text-align:center;
+  font-size:clamp(25px, 7vw, 60px);
+  font-weight:300; line-height:1.05;
+}
+.cta a{
+  color:#fff; text-decoration:none;
+  border-bottom:2px solid #fff; padding-bottom:6px;
+  transition:color .22s ease, border-color .22s ease;
+}
+.cta a:hover{ color:#f2471e; border-color:transparent; }
+
+/* нижняя строка с маленьким отступом от низа */
+.foot-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  gap:16px; font-size:14px;
+  margin-top:auto;            /* уводит блок вниз */
+  padding-bottom:4px;         /* маленький “воздух” от самого низа */
+}
+.muted{ color:#b8bcc1; }
+
+/* Адаптив */
+@media (max-width:960px){
+  .foot-top{grid-template-columns: 1fr 1fr; gap:24px}
+  .cta{margin:6vh 0}
+}
+@media (max-width:640px){
+  .foot-top{grid-template-columns:1fr; gap:18px}
+  .foot-bottom{flex-direction:column; gap:6px; text-align:center;}
+}
+
+  /* ===== адаптив ===== */
+  @media (max-width:1100px){
+    .about{
+      grid-template-columns:1fr;
+      row-gap:28px;
+    }
+    .about h1{max-width:none;}
+    .about .text{max-width:none;}
+  }
+  @media (max-width:800px){
+    .bottom{grid-template-columns:1fr; text-align:center; gap:10px; padding:0;}
+    .hero img{width:130px;height:130px}
+  }
+
